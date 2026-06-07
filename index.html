@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>GIF и 3D динозавр | Два друга</title>
+    <title>3D мир | Кот, динозавр и бродяга</title>
     <style>
         * {
             margin: 0;
@@ -17,7 +17,6 @@
             overflow-x: hidden;
         }
 
-        /* Общий контейнер */
         .site-container {
             width: 100%;
             min-height: 200vh;
@@ -34,7 +33,6 @@
             z-index: 5;
         }
 
-        /* GIF на весь экран (без обрезания) */
         .fullscreen-gif {
             position: absolute;
             top: 50%;
@@ -51,7 +49,6 @@
             box-shadow: 0 8px 30px rgba(0,0,0,0.3);
         }
 
-        /* Текст поверх первой секции */
         .top-text-overlay {
             position: absolute;
             bottom: 15%;
@@ -61,59 +58,50 @@
             z-index: 15;
             color: white;
             font-size: 1.2rem;
-            font-weight: 600;
+            font-weight: 500;
             text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.4);
             backdrop-filter: blur(8px);
-            padding: 12px 24px;
+            padding: 10px 20px;
             width: fit-content;
             margin: 0 auto;
-            border-radius: 50px;
+            border-radius: 40px;
             pointer-events: none;
+            letter-spacing: 0.5px;
         }
 
-        /* Стрелка скролла */
         .scroll-hint {
             position: absolute;
             bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
             color: white;
             font-size: 0.85rem;
-            font-weight: 500;
-            animation: bounce 1.5s infinite;
+            font-weight: 400;
             cursor: pointer;
             z-index: 20;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.4);
             backdrop-filter: blur(4px);
             padding: 8px 16px;
             border-radius: 40px;
+            letter-spacing: 0.5px;
+            transition: opacity 0.3s;
         }
 
-        .scroll-hint span:first-child {
-            font-size: 1.5rem;
+        .scroll-hint:hover {
+            opacity: 0.8;
         }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(8px); }
-        }
-
-        /* Кнопка */
         .cta-button {
             position: absolute;
-            bottom: 120px;
+            bottom: 100px;
             left: 50%;
             transform: translateX(-50%);
             background: #c17b4e;
             color: white;
             border: none;
-            padding: 0.9rem 2.2rem;
-            font-size: 1rem;
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
             font-weight: 500;
             border-radius: 50px;
             cursor: pointer;
@@ -129,7 +117,7 @@
             transform: translateX(-50%) translateY(-2px);
         }
 
-        /* Вторая секция — кот и динозавр */
+        /* Вторая секция — три модели */
         .bottom-section {
             min-height: 100vh;
             width: 100%;
@@ -143,59 +131,57 @@
             z-index: 5;
         }
 
-        /* Заголовок секции */
         .section-title {
             text-align: center;
             margin-bottom: 2rem;
             color: #3d2b1f;
-            font-size: 2rem;
-            font-weight: 600;
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: -0.3px;
         }
 
-        /* Контейнер для двух моделей */
         .models-row {
             display: flex;
             flex-direction: row;
             justify-content: center;
-            align-items: center;
-            gap: 3rem;
+            align-items: stretch;
+            gap: 2rem;
             flex-wrap: wrap;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
-        /* Карточка модели */
         .model-card {
             flex: 1;
-            min-width: 300px;
+            min-width: 280px;
             background: rgba(255,255,245,0.5);
             backdrop-filter: blur(4px);
-            border-radius: 28px;
-            padding: 1.5rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
+            border-radius: 24px;
+            padding: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.25s ease;
         }
 
         .model-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
         }
 
         .model-title {
             text-align: center;
-            font-size: 1.3rem;
-            font-weight: 600;
+            font-size: 1.2rem;
+            font-weight: 500;
             color: #3d2b1f;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.2px;
         }
 
-        /* Контейнер для 3D модели */
         .model-wrapper {
             width: 100%;
             height: 400px;
             position: relative;
-            background: rgba(0,0,0,0.05);
-            border-radius: 20px;
+            background: rgba(0,0,0,0.04);
+            border-radius: 18px;
             overflow: hidden;
         }
 
@@ -206,23 +192,26 @@
             outline: none;
         }
 
-        /* Адаптив */
-        @media (max-width: 768px) {
-            .models-row { flex-direction: column; gap: 1.5rem; }
+        @media (max-width: 900px) {
+            .models-row { gap: 1.5rem; }
             .model-wrapper { height: 350px; }
-            .section-title { font-size: 1.5rem; }
-            .cta-button { padding: 0.7rem 1.6rem; font-size: 0.85rem; bottom: 100px; }
-            .scroll-hint { font-size: 0.7rem; bottom: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .models-row { flex-direction: column; align-items: center; gap: 1.5rem; }
+            .model-card { width: 100%; max-width: 400px; }
+            .model-wrapper { height: 340px; }
+            .section-title { font-size: 1.4rem; }
+            .cta-button { padding: 0.6rem 1.5rem; font-size: 0.8rem; bottom: 90px; }
             .fullscreen-gif { max-width: 95%; max-height: 85%; }
-            .top-text-overlay { font-size: 0.9rem; bottom: 25%; }
+            .top-text-overlay { font-size: 1rem; bottom: 20%; }
         }
 
         @media (max-width: 480px) {
             .model-wrapper { height: 280px; }
-            .model-card { padding: 1rem; }
+            .model-card { padding: 0.8rem; }
         }
 
-        /* Индикатор загрузки */
         .loader-tiny {
             position: fixed;
             bottom: 20px;
@@ -230,7 +219,7 @@
             background: rgba(0,0,0,0.5);
             backdrop-filter: blur(8px);
             color: #f0dbbe;
-            padding: 5px 14px;
+            padding: 5px 12px;
             border-radius: 30px;
             font-size: 11px;
             font-family: monospace;
@@ -247,40 +236,46 @@
     <div class="top-section" id="topSection">
         <img class="fullscreen-gif" 
              src="https://images.squarespace-cdn.com/content/v1/67c8b42e6986243eaa813d75/9e22daae-5c7c-4ebb-a997-ea0ad8fb4284/hello-world-website-development-studio.gif" 
-             alt="Анимированный кот">
+             alt="Анимация">
         <div class="top-text-overlay">
-            🐱 Привет! Скролль вниз
+            привет
         </div>
         <div class="scroll-hint" id="scrollHint">
-            <span>↓</span>
-            <span>листай вниз</span>
+            скролл вниз
         </div>
-        <button class="cta-button" id="scrollBtn">👇 смотреть дальше</button>
+        <button class="cta-button" id="scrollBtn">дальше</button>
     </div>
 
-    <!-- Вторая секция: кот и динозавр рядом -->
+    <!-- Вторая секция: три 3D модели -->
     <div class="bottom-section" id="bottomSection">
-        <h2 class="section-title">🐾 Наши пушистые и не очень друзья 🦖</h2>
+        <h2 class="section-title">три персонажа</h2>
         <div class="models-row">
             <!-- Карточка кота -->
             <div class="model-card">
-                <div class="model-title">🐱 3D Кот</div>
+                <div class="model-title">кот</div>
                 <div class="model-wrapper" id="catWrapper">
                     <canvas id="catCanvas"></canvas>
                 </div>
             </div>
             <!-- Карточка динозавра -->
             <div class="model-card">
-                <div class="model-title">🦖 Танцующий динозавр</div>
+                <div class="model-title">динозавр</div>
                 <div class="model-wrapper" id="dinoWrapper">
                     <canvas id="dinoCanvas"></canvas>
+                </div>
+            </div>
+            <!-- Карточка бродяги (tramp.glb) -->
+            <div class="model-card">
+                <div class="model-title">бродяга</div>
+                <div class="model-wrapper" id="trampWrapper">
+                    <canvas id="trampCanvas"></canvas>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<div id="loaderInfo" class="loader-tiny">⏳ загрузка моделей...</div>
+<div id="loaderInfo" class="loader-tiny">загрузка...</div>
 
 <script type="importmap">
     {
@@ -297,12 +292,12 @@
 
     const loaderDiv = document.getElementById('loaderInfo');
     let loadedCount = 0;
-    const totalModels = 2; // кот и динозавр
-    
+    const totalModels = 3; // кот, динозавр, бродяга
+
     function modelLoaded() {
         loadedCount++;
         if (loaderDiv) {
-            loaderDiv.textContent = `⏳ загрузка моделей: ${loadedCount}/${totalModels}`;
+            loaderDiv.textContent = `загрузка: ${loadedCount}/${totalModels}`;
         }
         if (loadedCount === totalModels) {
             setTimeout(() => {
@@ -312,11 +307,11 @@
                         if (loaderDiv) loaderDiv.remove();
                     }, 500);
                 }
-            }, 500);
+            }, 600);
         }
     }
-    
-    // --- 1. НАСТРОЙКА 3D КОТА ---
+
+    // --- 1. КОТ (model.glb) ---
     function setupCat() {
         const canvas = document.getElementById('catCanvas');
         const wrapper = document.getElementById('catWrapper');
@@ -332,39 +327,30 @@
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         
         const scene = new THREE.Scene();
-        
         const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
         camera.position.set(2.0, 1.2, 3.2);
         camera.lookAt(0, 0.3, 0);
         
-        // Освещение
+        // освещение
         const ambientLight = new THREE.AmbientLight(0xfff2e6, 0.7);
         scene.add(ambientLight);
-        
         const mainLight = new THREE.DirectionalLight(0xffe2c4, 1.2);
         mainLight.position.set(1.8, 2.5, 1.5);
         mainLight.castShadow = true;
-        mainLight.shadow.mapSize.width = 1024;
-        mainLight.shadow.mapSize.height = 1024;
         scene.add(mainLight);
-        
         const backLight = new THREE.PointLight(0xffbc8a, 0.65);
         backLight.position.set(-1.3, 1.2, -1.9);
         scene.add(backLight);
-        
         const fillLight = new THREE.PointLight(0xcbd6ff, 0.5);
         fillLight.position.set(-1.4, 0.9, 1.4);
         scene.add(fillLight);
-        
         const faceLight = new THREE.PointLight(0xffcf9c, 0.45);
         faceLight.position.set(1.0, 0.8, 1.7);
         scene.add(faceLight);
-        
         const underLight = new THREE.PointLight(0xe6c8a8, 0.35);
         underLight.position.set(0, -0.5, 0.6);
         scene.add(underLight);
         
-        // Плоскость для теней
         const shadowCatcher = new THREE.Mesh(
             new THREE.PlaneGeometry(3.5, 3.5),
             new THREE.ShadowMaterial({ opacity: 0.35, color: 0x000000, transparent: true, side: THREE.DoubleSide })
@@ -381,7 +367,10 @@
         loader.load('model.glb', (gltf) => {
             const model = gltf.scene;
             scene.add(model);
-            
+            model.scale.set(0.8, 0.8, 0.8);  // размер (1 = оригинал)
+            model.position.y = -0.2;         // высота (отрицательное = ниже)
+            model.position.x = 0;
+            model.position.z = 0;
             model.traverse((child) => {
                 if (child.isMesh) {
                     child.castShadow = true;
@@ -392,11 +381,7 @@
                     }
                 }
             });
-            
-            // Поворот на 90 градусов вправо
             model.rotation.y = Math.PI / 2;
-            
-            // Центрирование
             const box = new THREE.Box3().setFromObject(model);
             const minY = box.min.y;
             model.position.y = -minY - 0.05;
@@ -407,17 +392,13 @@
             
             if (gltf.animations && gltf.animations.length > 0) {
                 mixer = new THREE.AnimationMixer(model);
-                gltf.animations.forEach((clip) => {
-                    mixer.clipAction(clip).play();
-                    console.log(`🎬 Анимация кота "${clip.name}" запущена`);
-                });
+                gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
             }
-            
             modelLoaded();
         }, undefined, (error) => console.error('Ошибка загрузки model.glb:', error));
         
-        // Частицы для атмосферы
-        const particleCount = 150;
+        // частицы
+        const particleCount = 120;
         const particleGeo = new THREE.BufferGeometry();
         const particlePositions = new Float32Array(particleCount * 3);
         for (let i = 0; i < particleCount; i++) {
@@ -434,14 +415,10 @@
             requestAnimationFrame(animate);
             const delta = clock.getDelta();
             time += 0.012;
-            
             if (mixer) mixer.update(delta);
-            
             particles.rotation.y = time * 0.04;
             particles.rotation.x = Math.sin(time * 0.12) * 0.05;
-            
             faceLight.intensity = 0.45 + Math.sin(time * 0.8) * 0.07;
-            
             renderer.render(scene, camera);
         }
         animate();
@@ -455,7 +432,7 @@
         });
     }
     
-    // --- 2. НАСТРОЙКА ДИНОЗАВРА (dinodance.glb) ---
+    // --- 2. ДИНОЗАВР (dinodance.glb) ---
     function setupDino() {
         const canvas = document.getElementById('dinoCanvas');
         const wrapper = document.getElementById('dinoWrapper');
@@ -471,35 +448,26 @@
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         
         const scene = new THREE.Scene();
-        
         const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
         camera.position.set(2.0, 1.2, 3.5);
         camera.lookAt(0, 0.4, 0);
         
-        // Освещение для динозавра
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
         scene.add(ambientLight);
-        
         const mainLight = new THREE.DirectionalLight(0xfff0e0, 1.2);
         mainLight.position.set(2, 2.5, 2);
         mainLight.castShadow = true;
-        mainLight.shadow.mapSize.width = 1024;
-        mainLight.shadow.mapSize.height = 1024;
         scene.add(mainLight);
-        
         const backLight = new THREE.PointLight(0xffaa66, 0.55);
         backLight.position.set(-1.2, 1.3, -2);
         scene.add(backLight);
-        
         const fillLight = new THREE.PointLight(0xaaccff, 0.45);
         fillLight.position.set(-1.5, 1, 1.2);
         scene.add(fillLight);
-        
         const rimLight = new THREE.PointLight(0xff8866, 0.4);
         rimLight.position.set(1.2, 1, -1.5);
         scene.add(rimLight);
         
-        // Плоскость для теней
         const shadowCatcher = new THREE.Mesh(
             new THREE.PlaneGeometry(3.5, 3.5),
             new THREE.ShadowMaterial({ opacity: 0.35, color: 0x000000, transparent: true, side: THREE.DoubleSide })
@@ -516,15 +484,16 @@
         loader.load('dinodance.glb', (gltf) => {
             const model = gltf.scene;
             scene.add(model);
-            
+            model.scale.set(0.8, 0.8, 0.8);  // размер (1 = оригинал)
+            model.position.y = 0;         // высота (отрицательное = ниже)
+            model.position.x = 1;
+            model.position.z = 0;
             model.traverse((child) => {
                 if (child.isMesh) {
                     child.castShadow = true;
                     child.receiveShadow = true;
                 }
             });
-            
-            // Центрирование динозавра
             const box = new THREE.Box3().setFromObject(model);
             const minY = box.min.y;
             model.position.y = -minY - 0.55;
@@ -532,25 +501,15 @@
             const centerZ = (box.min.z + box.max.z) / 2;
             model.position.x = -centerX;
             model.position.z = -centerZ;
-            // 
             
-            // Запуск анимаций
             if (gltf.animations && gltf.animations.length > 0) {
                 mixer = new THREE.AnimationMixer(model);
-                gltf.animations.forEach((clip) => {
-                    const action = mixer.clipAction(clip);
-                    action.play();
-                    console.log(`🎬 Динозавр танцует! Анимация: ${clip.name}`);
-                });
-            } else {
-                console.log("У динозавра нет встроенных анимаций, но модель загружена");
+                gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
             }
-            
             modelLoaded();
         }, undefined, (error) => console.error('Ошибка загрузки dinodance.glb:', error));
         
-        // Добавим немного частиц для динозавра
-        const particleCount = 120;
+        const particleCount = 100;
         const particleGeo = new THREE.BufferGeometry();
         const particlePositions = new Float32Array(particleCount * 3);
         for (let i = 0; i < particleCount; i++) {
@@ -567,14 +526,10 @@
             requestAnimationFrame(animate);
             const delta = clock.getDelta();
             time += 0.012;
-            
             if (mixer) mixer.update(delta);
-            
             particles.rotation.y = time * 0.03;
             particles.rotation.x = Math.sin(time * 0.1) * 0.05;
-            
             rimLight.intensity = 0.4 + Math.sin(time * 0.8) * 0.08;
-            
             renderer.render(scene, camera);
         }
         animate();
@@ -588,13 +543,171 @@
         });
     }
     
-    // Запускаем обе модели
+    // --- 3. БРОДЯГА (tramp.glb) с настройкой размера ---
+    function setupTramp() {
+        const canvas = document.getElementById('trampCanvas');
+        const wrapper = document.getElementById('trampWrapper');
+        
+        const width = wrapper.clientWidth;
+        const height = wrapper.clientHeight;
+        
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setClearColor(0x000000, 0);
+        renderer.shadowMap.enabled = true;
+        
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+        camera.position.set(2.2, 1.3, 3.6);
+        camera.lookAt(0, 0.4, 0);
+        
+        // освещение
+        const ambientLight = new THREE.AmbientLight(0xfff5ea, 0.7);
+        scene.add(ambientLight);
+        const mainLight = new THREE.DirectionalLight(0xffe8d0, 1.2);
+        mainLight.position.set(1.9, 2.6, 1.8);
+        mainLight.castShadow = true;
+        scene.add(mainLight);
+        const backLight = new THREE.PointLight(0xffbb77, 0.6);
+        backLight.position.set(-1.4, 1.3, -2.1);
+        scene.add(backLight);
+        const rimLight = new THREE.PointLight(0xff9966, 0.45);
+        rimLight.position.set(1.3, 1.1, -1.7);
+        scene.add(rimLight);
+        
+        const shadowCatcher = new THREE.Mesh(
+            new THREE.PlaneGeometry(5, 5),
+            new THREE.ShadowMaterial({ opacity: 0.35, transparent: true, side: THREE.DoubleSide })
+        );
+        shadowCatcher.rotation.x = -Math.PI / 2;
+        shadowCatcher.position.y = -0.8;
+        shadowCatcher.receiveShadow = true;
+        scene.add(shadowCatcher);
+        
+        const loader = new GLTFLoader();
+        let mixer = null;
+        let clock = new THREE.Clock();
+        
+        loader.load('tramp.glb', 
+            (gltf) => {
+                const model = gltf.scene;
+                scene.add(model);
+                model.scale.set(0.8, 0.8, 0.8);  // размер (1 = оригинал)
+                model.position.y = -0.2;         // высота (отрицательное = ниже)
+                model.position.x = 0;
+                model.position.z = 0;
+                
+                model.traverse((child) => {
+                    if (child.isMesh) {
+                        child.castShadow = true;
+                        child.receiveShadow = true;
+                    }
+                });
+                
+                // ПОЛУЧАЕМ РАЗМЕРЫ МОДЕЛИ
+                const box = new THREE.Box3().setFromObject(model);
+                const size = box.getSize(new THREE.Vector3());
+                const minY = box.min.y;
+                const centerX = (box.min.x + box.max.x) / 2;
+                const centerZ = (box.min.z + box.max.z) / 2;
+                
+                console.log('Размеры tramp.glb:', size.x, size.y, size.z);
+                
+                // ЕСЛИ МОДЕЛЬ СЛИШКОМ БОЛЬШАЯ — УМЕНЬШАЕМ
+                let scale = 1;
+                if (size.y > 1.5) {
+                    scale = 1.2 / size.y;
+                    model.scale.set(scale, scale, scale);
+                    console.log('Уменьшаем модель в', scale, 'раз');
+                }
+                // ЕСЛИ СЛИШКОМ МАЛЕНЬКАЯ — УВЕЛИЧИВАЕМ
+                if (size.y < 0.3) {
+                    scale = 0.8 / size.y;
+                    model.scale.set(scale, scale, scale);
+                    console.log('Увеличиваем модель в', scale, 'раз');
+                }
+                
+                // ЦЕНТРИРУЕМ (с учётом масштаба)
+                setTimeout(() => {
+                    const newBox = new THREE.Box3().setFromObject(model);
+                    const newMinY = newBox.min.y;
+                    model.position.y = -newMinY + 0.1;
+                    model.position.x = -(newBox.min.x + newBox.max.x) / 2;
+                    model.position.z = -(newBox.min.z + newBox.max.z) / 2;
+                }, 100);
+                
+                // АНИМАЦИИ
+                if (gltf.animations && gltf.animations.length > 0) {
+                    mixer = new THREE.AnimationMixer(model);
+                    gltf.animations.forEach((clip) => {
+                        mixer.clipAction(clip).play();
+                        console.log(`анимация: ${clip.name}`);
+                    });
+                }
+                
+                modelLoaded();
+                console.log('✅ tramp.glb загружен и отцентрирован');
+            },
+            (xhr) => {
+                const percent = Math.floor((xhr.loaded / xhr.total) * 100);
+                console.log(`tramp.glb: ${percent}%`);
+            },
+            (error) => {
+                console.error('❌ Ошибка загрузки tramp.glb:', error);
+                // Заглушка вместо пустоты
+                const geometry = new THREE.BoxGeometry(0.7, 0.7, 0.7);
+                const material = new THREE.MeshStandardMaterial({ color: 0xff8866 });
+                const box = new THREE.Mesh(geometry, material);
+                box.position.y = 0.2;
+                box.castShadow = true;
+                scene.add(box);
+                modelLoaded();
+            }
+        );
+        
+        // частицы
+        const particleCount = 100;
+        const particleGeo = new THREE.BufferGeometry();
+        const particlePositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+            particlePositions[i*3] = (Math.random() - 0.5) * 5;
+            particlePositions[i*3+1] = (Math.random() - 0.5) * 2.5;
+            particlePositions[i*3+2] = (Math.random() - 0.5) * 4;
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        const particles = new THREE.Points(particleGeo, new THREE.PointsMaterial({ color: 0xd8bc98, size: 0.018, transparent: true, opacity: 0.28 }));
+        scene.add(particles);
+        
+        let time = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            const delta = clock.getDelta();
+            time += 0.012;
+            if (mixer) mixer.update(delta);
+            particles.rotation.y = time * 0.035;
+            rimLight.intensity = 0.45 + Math.sin(time * 0.75) * 0.09;
+            renderer.render(scene, camera);
+        }
+        animate();
+        
+        window.addEventListener('resize', () => {
+            const w = wrapper.clientWidth;
+            const h = wrapper.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+    }
+
+    // Запуск всех трёх моделей
     setTimeout(() => {
         setupCat();
         setupDino();
+        setupTramp();
     }, 100);
     
-    // --- СКРОЛЛ КО ВТОРОЙ СЕКЦИИ ---
+    // Скролл ко второй секции
     const scrollBtn = document.getElementById('scrollBtn');
     const scrollHint = document.getElementById('scrollHint');
     const bottomSection = document.getElementById('bottomSection');
@@ -610,7 +723,7 @@
         });
     }
     
-    console.log('Сайт готов: GIF на весь экран, внизу 3D кот и танцующий динозавр');
+    console.log('запущены три модели: кот, динозавр, бродяга');
 </script>
 </body>
 </html>
